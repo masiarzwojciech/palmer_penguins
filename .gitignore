@@ -1,0 +1,18 @@
+# Środowisko wirtualne
+.venv/
+venv/
+env/
+
+# DVC - dane i modele śledzone przez DVC, nie git
+/data/
+/models/
+
+# MLflow
+mlruns/
+
+# Python
+__pycache__/
+*.pyc
+
+# Różne
+.DS_Store

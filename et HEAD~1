@@ -1,0 +1,57 @@
+[33mcommit b6906fa650d9a467bfb8b415611b759b2534318f[m[33m ([m[1;36mHEAD -> [m[1;32mmaster[m[33m)[m
+Author: Wojtek <masiarz.wojciech@gmail.com>
+Date:   Thu Mar 26 13:57:54 2026 +0100
+
+    init project
+
+ .dvc/.gitignore                                    |     3 [32m+[m
+ .dvc/config                                        |     0
+ .dvcignore                                         |     3 [32m+[m
+ .gitignore                                         |    18 [32m+[m
+ .venv/Include/site/python3.12/greenlet/greenlet.h  |   164 [32m+[m
+ ...81d243bd2c585b0f4821__mypyc.cp312-win_amd64.pyd |   Bin [31m0[m -> [32m209408[m bytes
+ .venv/Lib/site-packages/COPYING                    |    29 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/AES.py       |   235 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/AES.pyi      |   156 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/ARC2.py      |   175 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/ARC2.pyi     |    35 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/ARC4.py      |   136 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/ARC4.pyi     |    16 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/Blowfish.py  |   159 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/Blowfish.pyi |    35 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/CAST.py      |   159 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/CAST.pyi     |    35 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/ChaCha20.py  |   291 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/ChaCha20.pyi |    25 [32m+[m
+ .../Crypto/Cipher/ChaCha20_Poly1305.py             |   334 [32m+[m
+ .../Crypto/Cipher/ChaCha20_Poly1305.pyi            |    28 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/DES.py       |   158 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/DES.pyi      |    35 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/DES3.py      |   187 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/DES3.pyi     |    37 [32m+[m
+ .../Lib/site-packages/Crypto/Cipher/PKCS1_OAEP.py  |   231 [32m+[m
+ .../Lib/site-packages/Crypto/Cipher/PKCS1_OAEP.pyi |    35 [32m+[m
+ .../Lib/site-packages/Crypto/Cipher/PKCS1_v1_5.py  |   189 [32m+[m
+ .../Lib/site-packages/Crypto/Cipher/PKCS1_v1_5.pyi |    20 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/Salsa20.py   |   167 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/Salsa20.pyi  |    26 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/_ARC4.pyd    |   Bin [31m0[m -> [32m10752[m bytes
+ .../site-packages/Crypto/Cipher/_EKSBlowfish.py    |   131 [32m+[m
+ .../site-packages/Crypto/Cipher/_EKSBlowfish.pyi   |    15 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/_Salsa20.pyd |   Bin [31m0[m -> [32m13824[m bytes
+ .venv/Lib/site-packages/Crypto/Cipher/__init__.py  |    91 [32m+[m
+ .venv/Lib/site-packages/Crypto/Cipher/__init__.pyi |     0
+ .../Crypto/Cipher/__pycache__/AES.cpython-312.pyc  |   Bin [31m0[m -> [32m8224[m bytes
+ .../Crypto/Cipher/__pycache__/ARC2.cpython-312.pyc |   Bin [31m0[m -> [32m6614[m bytes
+ .../Crypto/Cipher/__pycache__/ARC4.cpython-312.pyc |   Bin [31m0[m -> [32m4853[m bytes
+ .../Cipher/__pycache__/Blowfish.cpython-312.pyc    |   Bin [31m0[m -> [32m5631[m bytes
+ .../Crypto/Cipher/__pycache__/CAST.cpython-312.pyc |   Bin [31m0[m -> [32m5742[m bytes
+ .../Cipher/__pycache__/ChaCha20.cpython-312.pyc    |   Bin [31m0[m -> [32m10075[m bytes
+ .../__pycache__/ChaCha20_Poly1305.cpython-312.pyc  |   Bin [31m0[m -> [32m13398[m bytes
+ .../Crypto/Cipher/__pycache__/DES.cpython-312.pyc  |   Bin [31m0[m -> [32m5616[m bytes
+ .../Crypto/Cipher/__pycache__/DES3.cpython-312.pyc |   Bin [31m0[m -> [32m6976[m bytes
+ .../Cipher/__pycache__/PKCS1_OAEP.cpython-312.pyc  |   Bin [31m0[m -> [32m8917[m bytes
+ .../Cipher/__pycache__/PKCS1_v1_5.cpython-312.pyc  |   Bin [31m0[m -> [32m7036[m bytes
+ .../Cipher/__pycache__/Salsa20.cpython-312.pyc     |   Bin [31m0[m -> [32m5960[m bytes
+ .../__pycache__/_EKSBlowfish.cpython-312.pyc       |   Bin [31m0[m -> [32m4377[m bytes
+ .../Cipher/__pycache__/__init__.cpython-312.py
