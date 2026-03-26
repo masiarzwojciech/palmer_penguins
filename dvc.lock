@@ -1,0 +1,104 @@
+schema: '2.0'
+stages:
+  download_data:
+    cmd: python src/download_data.py data/penguins.csv
+    deps:
+    - path: src/download_data.py
+      hash: md5
+      md5: 2a12ad3bb9c651f480587ea6d6e0826c
+      size: 574
+    outs:
+    - path: data/penguins.csv
+      hash: md5
+      md5: 044a6a68cfad1c2dffe2342f99266522
+      size: 15360
+  prepare_data:
+    cmd: python src/prepare_data.py data/penguins.csv data/train.csv 
+      data/test.csv models/encoder.pkl
+    deps:
+    - path: data/penguins.csv
+      hash: md5
+      md5: 044a6a68cfad1c2dffe2342f99266522
+      size: 15360
+    - path: src/prepare_data.py
+      hash: md5
+      md5: 4c354dfddce3702f0fb0a89d74a4a911
+      size: 2397
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.test_size: 0.2
+    outs:
+    - path: data/test.csv
+      hash: md5
+      md5: 53007ba7d0b4764bd356364e92805893
+      size: 3869
+    - path: data/train.csv
+      hash: md5
+      md5: c48b5e73d183143c71628030e27327a0
+      size: 14989
+    - path: models/encoder.pkl
+      hash: md5
+      md5: 6676da56f581b9f7dd02ac7431b641c7
+      size: 671
+  train_model:
+    cmd: python src/train_model.py data/train.csv models/model.pkl
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: c48b5e73d183143c71628030e27327a0
+      size: 14989
+    - path: src/train_model.py
+      hash: md5
+      md5: 45385cba462df9fe619b61f301abfbee
+      size: 2594
+    params:
+      params.yaml:
+        train.cv_folds: 5
+        train.n_trials: 20
+        train.random_state: 42
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 660e21a7a6f9d6c86327d155fcca4d37
+      size: 402129
+  evaluate:
+    cmd: python src/evaluate.py data/test.csv models/model.pkl 
+      models/encoder.pkl metrics.json
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: 53007ba7d0b4764bd356364e92805893
+      size: 3869
+    - path: models/encoder.pkl
+      hash: md5
+      md5: 6676da56f581b9f7dd02ac7431b641c7
+      size: 671
+    - path: models/model.pkl
+      hash: md5
+      md5: 660e21a7a6f9d6c86327d155fcca4d37
+      size: 402129
+    - path: src/evaluate.py
+      hash: md5
+      md5: 640b5b1908ecad6970b3c79658cd94a0
+      size: 1934
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: a78b2a165936130d943bddaee02c1fd3
+      size: 43
+  register_bentoml:
+    cmd: python src/register_bentoml.py models/model.pkl models/encoder.pkl
+    deps:
+    - path: models/encoder.pkl
+      hash: md5
+      md5: 6676da56f581b9f7dd02ac7431b641c7
+      size: 671
+    - path: models/model.pkl
+      hash: md5
+      md5: 660e21a7a6f9d6c86327d155fcca4d37
+      size: 402129
+    - path: src/register_bentoml.py
+      hash: md5
+      md5: 2afeb245481a92929787543162bb53ba
+      size: 1063
